@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>アイシン高丘東北(株) 社員決起集会 進行台本（改訂版）</title>
+<style>
+  :root {
+    --c-text: #222222;
+    --c-muted: #666666;
+    --c-subtle: #888888;
+    --c-page-bg: #f2f2f2;
+    --c-paper-bg: #ffffff;
+    --c-accent: #1a1a1a;
+    --c-accent-text: #ffffff;
+    --c-border: #cccccc;
+    --c-card-bg: #ffffff;
+    --c-performers-bg: #fafafa;
+    --c-heading: #222222;
+    --c-honma: #222222;
+    --c-assist: #222222;
+    --c-body: #222222;
+    --c-note: #666666;
+  }
+  @page { size: A4; margin: 15mm 12mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Yu Gothic", "游ゴシック", "Hiragino Sans", "Meiryo", sans-serif;
+    color: var(--c-text);
+    margin: 0;
+    background: var(--c-page-bg);
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  #page {
+    max-width: 820px;
+    margin: 24px auto;
+    padding: 28px 28px 60px;
+    background: var(--c-paper-bg);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  }
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 700;
+    padding-bottom: 6px;
+    border-bottom: 1.5px solid var(--c-accent);
+    margin-bottom: 22px;
+  }
+  h1.doc-title {
+    text-align: center;
+    font-size: 22px;
+    margin: 10px 0 6px;
+    color: var(--c-heading);
+  }
+  .doc-subtitle {
+    text-align: center;
+    font-size: 12px;
+    color: var(--c-muted);
+    margin: 0 0 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--c-border);
+  }
+  .performers {
+    border: 1px solid var(--c-border);
+    border-radius: 6px;
+    padding: 12px 18px;
+    margin-bottom: 26px;
+    background: var(--c-performers-bg);
+  }
+  .performers h2 { margin: 0 0 8px; font-size: 14px; }
+
+  .timeline { position: relative; padding-left: 84px; }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 72px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: var(--c-accent);
+  }
+  .segment {
+    position: relative;
+    margin-bottom: 18px;
+  }
+  .segment .time-col {
+    position: absolute;
+    left: -84px;
+    top: 0;
+    width: 56px;
+    text-align: center;
+  }
+  .segment .badge {
+    display: inline-block;
+    background: var(--c-accent);
+    color: var(--c-accent-text);
+    font-weight: 700;
+    font-size: 12px;
+    padding: 4px 6px;
+    border-radius: 2px;
+    min-width: 50px;
+  }
+  .segment .dur {
+    display: block;
+    margin-top: 4px;
+    font-size: 11px;
+    color: var(--c-text);
+  }
+  .segment .dot {
+    position: absolute;
+    left: -16px;
+    top: 6px;
+    width: 10px;
+    height: 10px;
+    background: var(--c-accent);
+    border-radius: 50%;
+  }
+  .card {
+    border: 1px solid var(--c-border);
+    border-radius: 6px;
+    padding: 14px 18px 14px;
+    background: var(--c-card-bg);
+  }
+  /* roles */
+  .row { position: relative; padding: 2px 0; }
+  .row[data-role="heading"] {
+    font-size: 15px;
+    font-weight: 700;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--c-heading);
+    display: inline-block;
+    margin-bottom: 8px;
+    color: var(--c-heading);
+  }
+  .row[data-role="honma"] { font-weight: 700; font-size: 13px; margin-top: 8px; color: var(--c-honma); }
+  .row[data-role="honma"]::before { content: "■ 本間ちゃん："; }
+  .row[data-role="assist"] { font-weight: 700; font-size: 13px; margin-top: 8px; color: var(--c-assist); }
+  .row[data-role="assist"]::before { content: "□ アシスタント："; }
+  .row[data-role="body"] { margin: 4px 0 4px 1.2em; font-weight: 400; color: var(--c-body); }
+  .row[data-role="note"] { color: var(--c-note); font-size: 12px; margin: 6px 0 4px 1.2em; }
+
+  /* role tag on hover */
+  .row .role-tag {
+    position: absolute;
+    left: -72px;
+    top: 2px;
+    font-size: 10px;
+    color: #555;
+    background: #fff;
+    border: 1px solid #bbb;
+    border-radius: 3px;
+    padding: 1px 6px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s, background 0.15s;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    font-family: "Yu Gothic", sans-serif;
+  }
+  .row .role-tag::after { content: " ▾"; color: #999; font-size: 9px; }
+  .row:hover .role-tag,
+  .row:focus-within .role-tag,
+  .row .role-tag.open { opacity: 1; pointer-events: auto; }
+  .row .role-tag:hover { background: #f0f0f0; border-color: #888; color: #222; }
+  .row .role-tag.open { background: #1a1a1a; color: #fff; border-color: #1a1a1a; }
+  .row .role-tag.open::after { color: #ccc; }
+
+  /* role menu */
+  .role-menu {
+    position: absolute;
+    z-index: 100;
+    background: #fff;
+    border: 1px solid #bbb;
+    border-radius: 5px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+    padding: 4px;
+    min-width: 140px;
+    font-size: 11px;
+    font-family: "Yu Gothic", sans-serif;
+  }
+  .role-menu button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    padding: 6px 10px;
+    cursor: pointer;
+    border-radius: 3px;
+    font-size: 11px;
+    font-family: inherit;
+    color: #222;
+  }
+  .role-menu button:hover { background: #eef4ff; }
+  .role-menu button.active { background: #1a1a1a; color: #fff; }
+  .role-menu button .swatch {
+    display: inline-block;
+    width: 10px; height: 10px;
+    margin-right: 6px;
+    border-radius: 2px;
+    vertical-align: middle;
+    border: 1px solid rgba(0,0,0,0.1);
+  }
+
+  /* segment side controls */
+  .seg-controls {
+    position: absolute;
+    right: -2px;
+    top: -2px;
+    display: none;
+    gap: 2px;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 2px;
+    z-index: 5;
+  }
+  .segment:hover > .seg-controls,
+  .segment:focus-within > .seg-controls { display: flex; }
+  .seg-controls button {
+    font-size: 11px;
+    padding: 2px 6px;
+    border: none;
+    background: #fff;
+    cursor: pointer;
+    border-radius: 2px;
+  }
+  .seg-controls button:hover { background: #eee; }
+  .seg-controls button.danger { color: #c33; }
+
+  .add-segment-btn {
+    display: block;
+    margin: 10px 0 20px;
+    padding: 8px;
+    width: 100%;
+    font-family: inherit;
+    font-size: 12px;
+    border: 1px dashed #aaa;
+    background: #fafafa;
+    color: #555;
+    cursor: pointer;
+    border-radius: 4px;
+  }
+  .add-segment-btn:hover { background: #f0f0f0; color: #222; }
+
+  .add-row-btn {
+    display: block;
+    margin-top: 6px;
+    font-family: inherit;
+    font-size: 11px;
+    padding: 2px 8px;
+    border: 1px dashed #bbb;
+    background: #fff;
+    color: #666;
+    cursor: pointer;
+    border-radius: 3px;
+  }
+  .add-row-btn:hover { background: #f4f4f4; color: #222; }
+
+  [contenteditable="true"]:focus { outline: 2px dashed #0a84ff; outline-offset: 2px; }
+
+  /* toolbar */
+  #toolbar {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    background: rgba(255,255,255,0.97);
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 10px 12px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.14);
+    font-size: 12px;
+    width: 190px;
+  }
+  #toolbar button {
+    font-family: inherit;
+    font-size: 12px;
+    padding: 6px 10px;
+    border: 1px solid #1a1a1a;
+    background: #1a1a1a;
+    color: #fff;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  #toolbar button.secondary { background: #fff; color: #1a1a1a; }
+  #toolbar button:hover { opacity: 0.85; }
+  #status { font-size: 11px; color: #555; min-height: 14px; }
+  #status.dirty { color: #c33; font-weight: 700; }
+  #status.saved { color: #1a7a2e; }
+  #help-panel {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    background: rgba(255,255,255,0.97);
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 11px;
+    line-height: 1.6;
+    max-width: 250px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.14);
+    z-index: 9998;
+  }
+  #help-panel h4 { margin: 0 0 6px; font-size: 12px; }
+  #help-panel kbd {
+    background: #eee;
+    border: 1px solid #bbb;
+    border-bottom-width: 2px;
+    border-radius: 3px;
+    padding: 0 4px;
+    font-family: inherit;
+    font-size: 10px;
+  }
+  #help-panel .close { float: right; cursor: pointer; color: #999; }
+
+  /* theme panel */
+  #theme-panel {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    background: rgba(255,255,255,0.98);
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 11px;
+    max-width: 290px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.14);
+    z-index: 9998;
+  }
+  #theme-panel .theme-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 12px;
+  }
+  #theme-panel .close { cursor: pointer; color: #999; font-size: 14px; }
+  #theme-panel .preset-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+  }
+  #theme-panel .preset-row button {
+    font-family: inherit;
+    font-size: 11px;
+    padding: 3px 8px;
+    border: 1px solid #bbb;
+    background: #fff;
+    color: #222;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+  #theme-panel .preset-row button:hover { background: #f0f0f0; }
+  #theme-panel .picker-grid {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 4px 10px;
+    align-items: center;
+  }
+  #theme-panel .picker-grid label { font-size: 11px; color: #333; }
+  #theme-panel .picker-grid input[type="color"] {
+    width: 36px;
+    height: 22px;
+    padding: 0;
+    border: 1px solid #bbb;
+    border-radius: 3px;
+    cursor: pointer;
+    background: #fff;
+  }
+  #theme-panel .theme-actions {
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  #theme-panel .theme-actions button {
+    flex: 1;
+    font-family: inherit;
+    font-size: 11px;
+    padding: 5px 8px;
+    border: 1px solid #bbb;
+    background: #fff;
+    border-radius: 3px;
+    cursor: pointer;
+  }
+  #theme-panel .theme-actions button.primary {
+    background: #1a1a1a;
+    color: #fff;
+    border-color: #1a1a1a;
+  }
+
+  @media print {
+    body { background: #fff; }
+    #page { box-shadow: none; margin: 0; max-width: 100%; padding: 0; }
+    #toolbar, #help-panel, #theme-panel, .seg-controls, .add-segment-btn, .add-row-btn, .role-tag { display: none !important; }
+    [contenteditable="true"] { outline: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div id="toolbar">
+  <button onclick="savePDF()">PDFで保存（印刷）</button>
+  <button class="secondary" onclick="downloadHTML()">HTMLをダウンロード</button>
+  <button class="secondary" onclick="toggleTheme()">色・テーマ</button>
+  <button class="secondary" onclick="toggleHelp()">キー操作ヘルプ</button>
+  <button class="secondary" onclick="clearLocal()">ローカル保存を消去</button>
+  <div id="status">読込中…</div>
+</div>
+
+<div id="theme-panel" style="display:none">
+  <div class="theme-head">
+    <strong>色・テーマ</strong>
+    <span class="close" onclick="toggleTheme()">×</span>
+  </div>
+  <div class="preset-row">
+    <button type="button" data-preset="mono">モノクロ</button>
+    <button type="button" data-preset="navy">ネイビー</button>
+    <button type="button" data-preset="warm">ウォーム</button>
+    <button type="button" data-preset="green">グリーン</button>
+    <button type="button" data-preset="aisin">アイシン</button>
+  </div>
+  <div class="picker-grid" id="picker-grid"></div>
+  <div class="theme-actions">
+    <button type="button" onclick="resetTheme()">初期値に戻す</button>
+    <button type="button" onclick="toggleTheme()" class="primary">閉じる</button>
+  </div>
+</div>
+
+<div id="help-panel" style="display:none">
+  <span class="close" onclick="toggleHelp()">×</span>
+  <h4>編集操作</h4>
+  <div><kbd>Tab</kbd> 行の役割を切替（本文→本間→アシ→注記→見出し）</div>
+  <div><kbd>Shift+Tab</kbd> 逆方向に切替</div>
+  <div><kbd>Enter</kbd> 同じ役割で改行</div>
+  <div><kbd>Backspace</kbd> 空行で削除</div>
+  <div><kbd>Ctrl+Enter</kbd> 新しい行を下に追加</div>
+  <div><kbd>Ctrl+Shift+N</kbd> 新セグメント追加</div>
+  <div><kbd>Ctrl+S</kbd> HTMLダウンロード</div>
+  <div><kbd>Ctrl+P</kbd> PDF印刷</div>
+  <h4 style="margin-top:10px">セグメント操作</h4>
+  <div>カードにマウスを乗せると右上に +↑↓× ボタンが表示されます。</div>
+  <h4 style="margin-top:10px">役割</h4>
+  <div>heading=見出し / honma=本間 / assist=アシスタント / body=本文 / note=注記</div>
+</div>
+
+<div id="page">
+
+<div class="page-header">
+  <span contenteditable="true">アイシン高丘東北(株)　社員決起集会　進行台本（改訂版）</span>
+  <span contenteditable="true">- 1 -</span>
+</div>
+
+<h1 class="doc-title" contenteditable="true">アイシン高丘東北(株) 社員決起集会 進行台本（改訂版）</h1>
+<p class="doc-subtitle" contenteditable="true">日程：17:30 〜 19:30 ／ 全 2 時間（120分）</p>
+
+<div class="performers">
+  <h2>【出演者】</h2>
+  <div contenteditable="true"><strong>■ 本間ちゃん</strong> … 宮城弁を交えた軽快なトークで会場を一つにする。</div>
+  <div contenteditable="true"><strong>□ 女性アシスタント</strong> … 本間ちゃんとの掛け合いで進行をスムーズに回す。</div>
+</div>
+
+<div class="timeline" id="timeline">
+
+  <div class="segment">
+    <div class="seg-controls">
+      <button onclick="addSegmentAbove(this)" title="上に追加">+↑</button>
+      <button onclick="addSegmentBelow(this)" title="下に追加">+↓</button>
+      <button onclick="moveSegment(this,-1)" title="上へ">↑</button>
+      <button onclick="moveSegment(this,1)" title="下へ">↓</button>
+      <button class="danger" onclick="deleteSegment(this)" title="削除">×</button>
+    </div>
+    <div class="time-col">
+      <span class="badge" contenteditable="true">17:30</span>
+      <span class="dur" contenteditable="true">3分</span>
+    </div>
+    <div class="dot"></div>
+    <div class="card">
+      <div class="row" data-role="heading" contenteditable="true">開会<span class="role-tag">heading</span></div>
+      <div class="row" data-role="note" contenteditable="true">（BGM：明るく元気なアップテンポ曲）<span class="role-tag">note</span></div>
+      <div class="row" data-role="honma" contenteditable="true"><span class="role-tag">honma</span></div>
+      <div class="row" data-role="body" contenteditable="true">「みなさん、お晩でございますー！本間秋彦です！いやぁ、アイシン高丘東北の皆さん、元気いいなや〜！今日は決起集会ということでね、皆さんの表情見てるとワクワクしてるのが伝わってくるっちゃ！」<span class="role-tag">body</span></div>
+      <div class="row" data-role="assist" contenteditable="true"><span class="role-tag">assist</span></div>
+      <div class="row" data-role="body" contenteditable="true">「こんばんは！今日は皆さんと一緒に、新しいスタートをお祝いできるのを楽しみにしてきました。本間さん、今日は社長交代という大きな節目なんですよね。」<span class="role-tag">body</span></div>
+      <div class="row" data-role="honma" contenteditable="true"><span class="role-tag">honma</span></div>
+      <div class="row" data-role="body" contenteditable="true">「そうなんだっちゃ！感謝と継承。今日はみんなで笑って、食べて、歌って、最高の決起集会にすっぺ！最後までよろしくなやー！」<span class="role-tag">body</span></div>
+      <button class="add-row-btn" onclick="addRow(this)">+ 行を追加</button>
+    </div>
+  </div>
+
+  <div class="segment">
+    <div class="seg-controls">
+      <button onclick="addSegmentAbove(this)">+↑</button>
+      <button onclick="addSegmentBelow(this)">+↓</button>
+      <button onclick="moveSegment(this,-1)">↑</button>
+      <button onclick="moveSegment(this,1)">↓</button>
+      <button class="danger" onclick="deleteSegment(this)">×</button>
+    </div>
+    <div class="time-col">
+      <span class="badge" contenteditable="true">17:33</span>
+      <span class="dur" contenteditable="true">7分</span>
+    </div>
+    <div class="dot"></div>
+    <div class="card">
+      <div class="row" data-role="heading" contenteditable="true">代表挨拶（久米社長）<span class="role-tag">heading</span></div>
+      <div class="row" data-role="honma" contenteditable="true"><span class="role-tag">honma</span></div>
+      <div class="row" data-role="body" contenteditable="true">「さあ、まずはこの方からビシッと決めてもらいましょう。新体制の舵取りを担う、久米社長です！社長、よろしくお願いします！」<span class="role-tag">body</span></div>
+      <div class="row" data-role="note" contenteditable="true">（久米社長：抱負・決意表明）<span class="role-tag">note</span></div>
+      <button class="add-row-btn" onclick="addRow(this)">+ 行を追加</button>
+    </div>
+  </div>
+
+  <div class="segment">
+    <div class="seg-controls">
+      <button onclick="addSegmentAbove(this)">+↑</button>
+      <button onclick="addSegmentBelow(this)">+↓</button>
+      <button onclick="moveSegment(this,-1)">↑</button>
+      <button onclick="moveSegment(this,1)">↓</button>
+      <button class="danger" onclick="deleteSegment(this)">×</button>
+    </div>
+    <div class="time-col">
+      <span class="badge" contenteditable="true">17:40</span>
+      <span class="dur" contenteditable="true">8分</span>
+    </div>
+    <div class="dot"></div>
+    <div class="card">
+      <div class="row" data-role="heading" contenteditable="true">工場長挨拶（蟹江工場長／前社長）<span class="role-tag">heading</span></div>
+      <div class="row" data-role="honma" contenteditable="true"><span class="role-tag">honma</span></div>
+      <div class="row" data-role="body" contenteditable="true">「社長、力強いお言葉ありがとうございました！さて、続いては…長年この会社を支え、そして今、新たな立場で現場を支えてくださる蟹江工場長です！これまでの歩み、そして社員の皆さんへの想いを伺います。」<span class="role-tag">body</span></div>
+      <div class="row" data-role="note" contenteditable="true">（蟹江工場長：歩みと謝辞）<span class="role-tag">note</span></div>
+      <button class="add-row-btn" onclick="addRow(this)">+ 行を追加</button>
+    </div>
+  </div>
+
+  <div class="segment">
+    <div class="seg-controls">
+      <button onclick="addSegmentAbove(this)">+↑</button>
+      <button onclick="addSegmentBelow(this)">+↓</button>
+      <button onclick="moveSegment(this,-1)">↑</button>
+      <button onclick="moveSegment(this,1)">↓</button>
+      <button class="danger" onclick="deleteSegment(this)">×</button>
+    </div>
+    <div class="time-col">
+      <span class="badge" contenteditable="true">17:48</span>
+      <span class="dur" contenteditable="true">5分</span>
+    </div>
+    <div class="dot"></div>
+    <div class="card">
+      <div class="row" data-role="heading" contenteditable="true">乾杯の挨拶<span class="role-tag">heading</span></div>
+      <div class="row" data-role="assist" contenteditable="true"><span class="role-tag">assist</span></div>
+      <div class="row" data-role="body" contenteditable="true">「ありがとうございます。それではお食事の前に、祝杯を挙げたいと思います。福山暢嗣様、お願いいたします。皆様、グラスのご準備をお願いします！」<span class="role-tag">body</span></div>
+      <div class="row" data-role="note" contenteditable="true">（福山 暢嗣 氏：乾杯）<span class="role-tag">note</span></div>
+      <button class="add-row-btn" onclick="addRow(this)">+ 行を追加</button>
+    </div>
+  </div>
+
+  <div class="segment">
+    <div class="seg-controls">
+      <button onclick="addSegmentAbove(this)">+↑</button>
+      <button onclick="addSegmentBelow(this)">+↓</button>
+      <button onclick="moveSegment(this,-1)">↑</button>
+      <button onclick="moveSegment(this,1)">↓</button>
+      <button class="danger" onclick="deleteSegment(this)">×</button>
+    </div>
+    <div class="time-col">
+      <span class="badge" contenteditable="true">17:53</span>
+      <span class="dur" contenteditable="true">7分</span>
+    </div>
+    <div class="dot"></div>
+    <div class="card">
+      <div class="row" data-role="heading" contenteditable="true">お食事①（菅井総料理長 挨拶・メニュー解説）<span class="role-tag">heading</span></div>
+      <div class="row" data-role="honma" contenteditable="true"><span class="role-tag">honma</span></div>
+      <div class="row" data-role="body" contenteditable="true">「さあ、お待ちかね！いい匂いしてきたなや〜！今日の料理はすごいど！仙台国際ホテルの菅井総料理長に来ていただいてます。シェフ！今日のご馳走、自慢しちゃってけさいん！」<span class="role-tag">body</span></div>
+      <div class="row" data-role="note" contenteditable="true">（菅井総料理長：メニュー解説）<span class="role-tag">note</span></div>
+      <div class="row" data-role="honma" contenteditable="true"><span class="role-tag">honma</span></div>
+      <div class="row" data-role="body" contenteditable="true">「シェフ、ありがとうございました！ほんじゃ皆さん、温かいうちにどうぞ召し上がってけさいー！」<span class="role-tag">body</span></div>
+      <button class="add-row-btn" onclick="addRow(this)">+ 行を追加</button>
+    </div>
+  </div>
+
+  <div class="segment">
+    <div class="seg-controls">
+      <button onclick="addSegmentAbove(this)">+↑</button>
+      <button onclick="addSegmentBelow(this)">+↓</button>
+      <button onclick="moveSegment(this,-1)">↑</button>
+      <button onclick="moveSegment(this,1)">↓</button>
+      <button class="danger" onclick="deleteSegment(this)">×</button>
+    </div>
+    <div class="time-col">
+      <span class="badge" contenteditable="true">18:00</span>
+      <span class="dur" contenteditable="true">15分</span>
+    </div>
+    <div class="dot"></div>
+    <div class="card">
+      <div class="row" data-role="heading" contenteditable="true">お食事②（フロアインタビュー：本間ちゃん×久米社長・蟹江工場長）<span class="role-tag">heading</span></div>
+      <div class="row" data-role="note" contenteditable="true">※ステージ上では話に集中して食事が進まない懸念があるため、本間ちゃんがハンドマイクでフロアに降り、久米社長・蟹江工場長のテーブル付近でラフにインタビュー。お食事の手は止めずに進行。<span class="role-tag">note</span></div>
+      <div class="row" data-role="honma" contenteditable="true"><span class="role-tag">honma</span></div>
+      <div class="row" data-role="body" contenteditable="true">「皆さん、食べてっかー？無理にこっち見なくていいよ〜、箸止めねぇでけさい！俺がちょっとお二人のところまでお邪魔するっちゃ！」<span class="role-tag">body</span></div>
+      <div class="row" data-role="note" contenteditable="true">【久米社長へ】休日の過ごし方／好きな宮城飯／今のプレッシャー／蟹江工場長から受け継いだ"魂"／これからのビジョン<span class="role-tag">note</span></div>
+      <div class="row" data-role="note" contenteditable="true">【蟹江工場長へ】これまでの歩みで一番印象に残っている瞬間／久米社長へ託す想い／社員へのメッセージ<span class="role-tag">note</span></div>
+      <div class="row" data-role="note" contenteditable="true">周辺テーブルの社員にも一言ずつ振って巻き込む。本間ちゃんが突っ込みながら、社長・工場長の人間味を引き出す。<span class="role-tag">note</span></div>
+      <div class="row" data-role="honma" contenteditable="true"><span class="role-tag">honma</span></div>
+      <div class="row" data-role="body" contenteditable="true">「いやぁ、社長も工場長も、近くで見ると人間味あふれてるなや〜！皆さん、ご馳走と一緒にいい話、味わえだべ？」<span class="role-tag">body</span></div>
+      <button class="add-row-btn" onclick="addRow(this)">+ 行を追加</button>
+    </div>
+  </div>
+
+  <div class="segment">
+    <div class="seg-controls">
+      <button onclick="addSegmentAbove(this)">+↑</button>
+      <button onclick="addSegmentBelow(this)">+↓</button>
+      <button onclick="moveSegment(this,-1)">↑</button>
+      <button onclick="moveSegment(this,1)">↓</button>
+      <button class="danger" onclick="deleteSegment(this)">×</button>
+    </div>
+    <div class="time-col">
+      <span class="badge" contenteditable="true">18:15</span>
+      <span class="dur" contenteditable="true">30分</span>
+    </div>
+    <div class="dot"></div>
+    <div class="card">
+      <div class="row" data-role="heading" contenteditable="true">スペシャルLIVE（RAKE氏）<span class="role-tag">heading</span></div>
+      <div class="row" data-role="honma" contenteditable="true"><span class="role-tag">honma</span></div>
+      <div class="row" data-role="body" contenteditable="true">「ご馳走食べて、いい話聞いて、お腹も心も満たされたとこで…この熱気をさらに加速させるのは、やっぱりこの男だっちゃ！宮城の宝、RAKEーー！！」<span class="role-tag">body</span></div>
+      <div class="row" data-role="note" contenteditable="true">（RAKE：30分ライブ）<span class="role-tag">note</span></div>
+      <div class="row" data-role="note" contenteditable="true">※会場が暗転し、ライブへ。本間ちゃんも袖で盛り上げる。<span class="role-tag">note</span></div>
+      <button class="add-row-btn" onclick="addRow(this)">+ 行を追加</button>
+    </div>
+  </div>
+
+  <div class="segment">
+    <div class="seg-controls">
+      <button onclick="addSegmentAbove(this)">+↑</button>
+      <button onclick="addSegmentBelow(this)">+↓</button>
+      <button onclick="moveSegment(this,-1)">↑</button>
+      <button onclick="moveSegment(this,1)">↓</button>
+      <button class="danger" onclick="deleteSegment(this)">×</button>
+    </div>
+    <div class="time-col">
+      <span class="badge" contenteditable="true">18:45</span>
+      <span class="dur" contenteditable="true">35分</span>
+    </div>
+    <div class="dot"></div>
+    <div class="card">
+      <div class="row" data-role="heading" contenteditable="true">景品抽選会（全60点）<span class="role-tag">heading</span></div>
+      <div class="row" data-role="note" contenteditable="true">【運用】本間ちゃんはマイク1本で進行。景品の受け渡しは女性アシスタント＋スタッフ。当選番号と景品の管理（誰に何が当たったか）はアイシン高丘東北側で実施。D賞は軽く渡し（一言なし）／A賞以上（A・S・SS・SSS）は当選者に一言もらう。<span class="role-tag">note</span></div>
+      <div class="row" data-role="note" contenteditable="true">【賞構成】SSS×1（JTB旅行券）／SS×2（シャープ65型4Kテレビ・iPhone 17 256GB）／S×7（Apple Watch S11・ダイソン HP&扇風機・PS5・ホットクック・Switch 2×2・Epeiosノンフライオーブン）／A×6（ReFA・ソーダストリーム・Jackery・叙々苑食事券・AirPods 4・BRUNOホットプレート）／B×10／C×17／D×17<span class="role-tag">note</span></div>
+      <div class="row" data-role="honma" contenteditable="true"><span class="role-tag">honma</span></div>
+      <div class="row" data-role="body" contenteditable="true">「（興奮気味に）いやぁ〜RAKEさん、最高だっちゃ！『100万回の「I love you」』、俺も聞き入っちゃったわ。さて！ここからは現実的な幸せを掴む時間だど！（笑）豪華景品、なんと60点の大放出だっちゃー！」<span class="role-tag">body</span></div>
+      <div class="row" data-role="honma" contenteditable="true"><span class="role-tag">honma</span></div>
+      <div class="row" data-role="body" contenteditable="true">「進行はこうだ！下のD賞からテンポよく上がってって、A賞以上に当たった人にはマイク向けて一言もらうど〜。景品お渡しはアシスタントとスタッフさんが、当選番号と景品の管理はアイシン高丘東北さん側でやってくれてっから、みんなは"当たること"だけ考えてけさい！」<span class="role-tag">body</span></div>
+
+      <div class="row" data-role="heading" contenteditable="true">▼ D賞 17点（約6分／一言なし・軽く渡す）<span class="role-tag">heading</span></div>
+      <div class="row" data-role="honma" contenteditable="true"><span class="role-tag">honma</span></div>
+      <div class="row" data-role="body" contenteditable="true">「まずはD賞、17名様！テンポよくいくど〜！」<span class="role-tag">body</span></div>
+      <div class="row" data-role="note" contenteditable="true">運用：当選番号読み上げ→スタッフ／アシスタントがその場で景品を手渡し→本間ちゃんは景品名で軽く一言絡む程度。当選者からのコメントは取らない。例：「マッサージ器ーー！肩こり一発KOだっちゃ！」「マック券！明日のランチ決定だっちゃ！」「アマギフ！ポチっとな、で消えるやつ！（笑）」<span class="role-tag">note</span></div>
+
+      <div class="row" data-role="heading" contenteditable="true">▼ C賞 17点（約8〜9分／一言なし）<span class="role-tag">heading</span></div>
+      <div class="row" data-role="honma" contenteditable="true"><span class="role-tag">honma</span></div>
+      <div class="row" data-role="body" contenteditable="true">「続いてC賞、17名様だどー！宮城峡ウィスキー、プレミアムビール、日本酒…呑兵衛にはたまらんラインナップだっちゃ！」<span class="role-tag">body</span></div>
+      <div class="row" data-role="note" contenteditable="true">運用：D賞同様テンポ重視。本間ちゃんの景品紹介で盛り上げる。当選者の一言は取らない。<span class="role-tag">note</span></div>
+
+      <div class="row" data-role="heading" contenteditable="true">▼ B賞 10点（約5分／一言なし）<span class="role-tag">heading</span></div>
+      <div class="row" data-role="honma" contenteditable="true"><span class="role-tag">honma</span></div>
+      <div class="row" data-role="body" contenteditable="true">「お次はB賞、10名様！魚沼産コシヒカリ10kg、肉ギフトカタログ…家族に持って帰ったら株が爆上がりだど〜！」<span class="role-tag">body</span></div>
+      <div class="row" data-role="note" contenteditable="true">運用：B賞も一言なしでテンポ良く流す。<span class="role-tag">note</span></div>
+
+      <div class="row" data-role="heading" contenteditable="true">▼ A賞 6点（約6分／★ここから当選者に一言もらう）<span class="role-tag">heading</span></div>
+      <div class="row" data-role="honma" contenteditable="true"><span class="role-tag">honma</span></div>
+      <div class="row" data-role="body" contenteditable="true">「ここからはA賞だっちゃ！6名様！ここから当選者に一言もらうど〜！緊張すんなや〜、ぶっちゃけ何でもいい！（笑）」<span class="role-tag">body</span></div>
+      <div class="row" data-role="note" contenteditable="true">運用：当選者に本間ちゃんがマイクを向け一言インタビュー。質問例「何に使う？」「誰にあげる？」「叙々苑券、誰連れてく〜？」「ReFA、髪サラサラ目指すんが〜？」「ホットプレート、家族で何焼くべ？」<span class="role-tag">note</span></div>
+
+      <div class="row" data-role="heading" contenteditable="true">▼ S賞 7点（約5分／一言あり）<span class="role-tag">heading</span></div>
+      <div class="row" data-role="honma" contenteditable="true"><span class="role-tag">honma</span></div>
+      <div class="row" data-role="body" contenteditable="true">「いよいよS賞、7名様！PS5、Apple Watch、ホットクック、Nintendo Switch 2が2台もあるど〜！」<span class="role-tag">body</span></div>
+      <div class="row" data-role="note" contenteditable="true">運用：当選者から一言。リアクションが薄い人には「家族の誰が一番喜ぶ？」と振って引き出す。<span class="role-tag">note</span></div>
+
+      <div class="row" data-role="heading" contenteditable="true">▼ SS賞 2点（約3分／一言あり）<span class="role-tag">heading</span></div>
+      <div class="row" data-role="honma" contenteditable="true"><span class="role-tag">honma</span></div>
+      <div class="row" data-role="body" contenteditable="true">「ここまできたら手汗止まんねぇべ！SS賞、たったの2名様！シャープ65型4Kテレビと、iPhone 17！どっちが当たっても夢のような景品だっちゃ！」<span class="role-tag">body</span></div>
+      <div class="row" data-role="note" contenteditable="true">運用：1点ごとにじっくり。当選者には立ってもらってから一言もらう。<span class="role-tag">note</span></div>
+
+      <div class="row" data-role="heading" contenteditable="true">▼ SSS賞 1点（約1〜2分／★クライマックス）<span class="role-tag">heading</span></div>
+      <div class="row" data-role="honma" contenteditable="true"><span class="role-tag">honma</span></div>
+      <div class="row" data-role="body" contenteditable="true">「（ドラムロール風に煽って）さあ、いよいよ最後の大トリだっちゃ！本日栄えあるSSS賞、たった一名様にお贈りするのは…JTB旅行券！家族と温泉、海外旅行、夢が広がるどー！」<span class="role-tag">body</span></div>
+      <div class="row" data-role="note" contenteditable="true">運用：当選番号発表→アシスタント／スタッフが手渡し→本間ちゃん「どこ行く！？」「誰と行く！？」と煽って締めの一言を引き出す。<span class="role-tag">note</span></div>
+
+      <div class="row" data-role="honma" contenteditable="true"><span class="role-tag">honma</span></div>
+      <div class="row" data-role="body" contenteditable="true">「いやぁ、60点完売、これにて抽選会終了！当たった人もハズれた人も、最後はみんなで笑顔で締めっぺ！」<span class="role-tag">body</span></div>
+      <button class="add-row-btn" onclick="addRow(this)">+ 行を追加</button>
+    </div>
+  </div>
+
+  <div class="segment">
+    <div class="seg-controls">
+      <button onclick="addSegmentAbove(this)">+↑</button>
+      <button onclick="addSegmentBelow(this)">+↓</button>
+      <button onclick="moveSegment(this,-1)">↑</button>
+      <button onclick="moveSegment(this,1)">↓</button>
+      <button class="danger" onclick="deleteSegment(this)">×</button>
+    </div>
+    <div class="time-col">
+      <span class="badge" contenteditable="true">19:20</span>
+      <span class="dur" contenteditable="true">5分</span>
+    </div>
+    <div class="dot"></div>
+    <div class="card">
+      <div class="row" data-role="heading" contenteditable="true">集合写真撮影<span class="role-tag">heading</span></div>
+      <div class="row" data-role="honma" contenteditable="true"><span class="role-tag">honma</span></div>
+      <div class="row" data-role="body" contenteditable="true">「景品当たった人も、外れた人も、最後は全員で一つになるっちゃ！今日は普通の写真じゃないど。ライブスタイルで、みんなでイエーイ！ってやりながら撮っぺ！」<span class="role-tag">body</span></div>
+      <div class="row" data-role="note" contenteditable="true">（カメラマン：ステージから客席を含めて撮影。本間ちゃんが「もっと寄って！」「笑顔足りないどー！」と煽る）<span class="role-tag">note</span></div>
+      <button class="add-row-btn" onclick="addRow(this)">+ 行を追加</button>
+    </div>
+  </div>
+
+  <div class="segment">
+    <div class="seg-controls">
+      <button onclick="addSegmentAbove(this)">+↑</button>
+      <button onclick="addSegmentBelow(this)">+↓</button>
+      <button onclick="moveSegment(this,-1)">↑</button>
+      <button onclick="moveSegment(this,1)">↓</button>
+      <button class="danger" onclick="deleteSegment(this)">×</button>
+    </div>
+    <div class="time-col">
+      <span class="badge" contenteditable="true">19:25</span>
+      <span class="dur" contenteditable="true">5分</span>
+    </div>
+    <div class="dot"></div>
+    <div class="card">
+      <div class="row" data-role="heading" contenteditable="true">閉会挨拶<span class="role-tag">heading</span></div>
+      <div class="row" data-role="assist" contenteditable="true"><span class="role-tag">assist</span></div>
+      <div class="row" data-role="body" contenteditable="true">「楽しい時間はあっという間です。最後を締めくくっていただくのは、〇〇役員です。お願いいたします。」<span class="role-tag">body</span></div>
+      <div class="row" data-role="note" contenteditable="true">（役員：決起の言葉・一本締めなど）<span class="role-tag">note</span></div>
+      <button class="add-row-btn" onclick="addRow(this)">+ 行を追加</button>
+    </div>
+  </div>
+
+  <div class="segment">
+    <div class="seg-controls">
+      <button onclick="addSegmentAbove(this)">+↑</button>
+      <button onclick="addSegmentBelow(this)">+↓</button>
+      <button onclick="moveSegment(this,-1)">↑</button>
+      <button onclick="moveSegment(this,1)">↓</button>
+      <button class="danger" onclick="deleteSegment(this)">×</button>
+    </div>
+    <div class="time-col">
+      <span class="badge" contenteditable="true">19:30</span>
+      <span class="dur" contenteditable="true"></span>
+    </div>
+    <div class="dot"></div>
+    <div class="card">
+      <div class="row" data-role="heading" contenteditable="true">終了（お見送り）<span class="role-tag">heading</span></div>
+      <div class="row" data-role="honma" contenteditable="true"><span class="role-tag">honma</span></div>
+      <div class="row" data-role="body" contenteditable="true">「よーし！明日からまた、アイシン高丘東北、ガンガンいこうぜ！久米社長、蟹江工場長、そして社員のみんな！頑張っぺなー！ありがとうございましたー！」<span class="role-tag">body</span></div>
+      <button class="add-row-btn" onclick="addRow(this)">+ 行を追加</button>
+    </div>
+  </div>
+
+</div>
+
+<button class="add-segment-btn" onclick="addSegmentAtEnd()">+ 新しいタイムセグメントを追加</button>
+
+</div><!-- /#page -->
+
+<script>
+  const STORAGE_KEY = 'aisin-takaoka-tohoku-kickoff-script-v2';
+  const THEME_KEY = 'aisin-takaoka-tohoku-kickoff-theme-v1';
+  const ROLES = ['body', 'honma', 'assist', 'note', 'heading'];
+  const page = document.getElementById('page');
+  const statusEl = document.getElementById('status');
+  let dirty = false;
+  let saveTimer = null;
+
+  // ---------- theme ----------
+  const THEME_VARS = [
+    { key: '--c-accent',        label: 'アクセント色（バッジ・線・ドット）' },
+    { key: '--c-accent-text',   label: 'バッジ文字色' },
+    { key: '--c-heading',       label: '見出し' },
+    { key: '--c-honma',         label: '本間ちゃん' },
+    { key: '--c-assist',        label: 'アシスタント' },
+    { key: '--c-body',          label: '本文' },
+    { key: '--c-note',          label: '注記' },
+    { key: '--c-text',          label: '基本文字色' },
+    { key: '--c-muted',         label: '控えめな文字色' },
+    { key: '--c-border',        label: '枠線' },
+    { key: '--c-card-bg',       label: 'カード背景' },
+    { key: '--c-performers-bg', label: '出演者欄背景' },
+    { key: '--c-paper-bg',      label: '用紙背景' },
+    { key: '--c-page-bg',       label: 'ページ外背景' },
+  ];
+  const DEFAULT_THEME = {
+    '--c-text': '#222222', '--c-muted': '#666666', '--c-subtle': '#888888',
+    '--c-page-bg': '#f2f2f2', '--c-paper-bg': '#ffffff',
+    '--c-accent': '#1a1a1a', '--c-accent-text': '#ffffff',
+    '--c-border': '#cccccc', '--c-card-bg': '#ffffff', '--c-performers-bg': '#fafafa',
+    '--c-heading': '#222222', '--c-honma': '#222222', '--c-assist': '#222222',
+    '--c-body': '#222222', '--c-note': '#666666',
+  };
+  const PRESETS = {
+    mono: DEFAULT_THEME,
+    navy: { ...DEFAULT_THEME,
+      '--c-accent': '#0f2a52', '--c-heading': '#0f2a52', '--c-honma': '#0f2a52',
+      '--c-assist': '#3a6ea5', '--c-note': '#5a6a80', '--c-page-bg': '#eef2f7',
+      '--c-performers-bg': '#f4f7fb' },
+    warm: { ...DEFAULT_THEME,
+      '--c-accent': '#8b3a2f', '--c-heading': '#8b3a2f', '--c-honma': '#8b3a2f',
+      '--c-assist': '#b07038', '--c-note': '#7a5a4a', '--c-page-bg': '#faf3ec',
+      '--c-performers-bg': '#fbf6ef', '--c-paper-bg': '#fffdf9' },
+    green: { ...DEFAULT_THEME,
+      '--c-accent': '#2c5e3a', '--c-heading': '#2c5e3a', '--c-honma': '#2c5e3a',
+      '--c-assist': '#6a8f4f', '--c-note': '#5a6b50', '--c-page-bg': '#eff5ec',
+      '--c-performers-bg': '#f5f8f0' },
+    aisin: { ...DEFAULT_THEME,
+      '--c-accent': '#c8102e', '--c-heading': '#1a1a1a', '--c-honma': '#c8102e',
+      '--c-assist': '#1a1a1a', '--c-note': '#666666', '--c-page-bg': '#f4f4f4',
+      '--c-performers-bg': '#fafafa' },
+  };
+
+  function applyTheme(theme) {
+    for (const k of Object.keys(theme)) {
+      document.documentElement.style.setProperty(k, theme[k]);
+    }
+    // sync pickers
+    for (const v of THEME_VARS) {
+      const input = document.getElementById('pick-' + v.key);
+      if (input && theme[v.key]) input.value = toHex(theme[v.key]);
+    }
+  }
+  function currentTheme() {
+    const cs = getComputedStyle(document.documentElement);
+    const out = {};
+    for (const k of Object.keys(DEFAULT_THEME)) {
+      out[k] = cs.getPropertyValue(k).trim() || DEFAULT_THEME[k];
+    }
+    return out;
+  }
+  function saveTheme() {
+    localStorage.setItem(THEME_KEY, JSON.stringify(currentTheme()));
+  }
+  function loadTheme() {
+    try {
+      const saved = localStorage.getItem(THEME_KEY);
+      return saved ? JSON.parse(saved) : DEFAULT_THEME;
+    } catch (e) { return DEFAULT_THEME; }
+  }
+  function resetTheme() {
+    applyTheme(DEFAULT_THEME);
+    saveTheme();
+    setStatus('テーマをリセットしました', 'saved');
+  }
+  function toHex(color) {
+    color = color.trim();
+    if (color.startsWith('#')) {
+      if (color.length === 4) {
+        return '#' + [1,2,3].map(i => color[i]+color[i]).join('');
+      }
+      return color.slice(0, 7);
+    }
+    // rgb()
+    const m = color.match(/rgb\((\d+),\s*(\d+),\s*(\d+)\)/);
+    if (m) {
+      return '#' + [1,2,3].map(i => parseInt(m[i]).toString(16).padStart(2,'0')).join('');
+    }
+    return '#000000';
+  }
+  function buildPickerGrid() {
+    const grid = document.getElementById('picker-grid');
+    grid.innerHTML = '';
+    for (const v of THEME_VARS) {
+      const label = document.createElement('label');
+      label.textContent = v.label;
+      label.htmlFor = 'pick-' + v.key;
+      const input = document.createElement('input');
+      input.type = 'color';
+      input.id = 'pick-' + v.key;
+      input.addEventListener('input', () => {
+        document.documentElement.style.setProperty(v.key, input.value);
+        saveTheme();
+      });
+      grid.appendChild(label);
+      grid.appendChild(input);
+    }
+  }
+  function toggleTheme() {
+    const p = document.getElementById('theme-panel');
+    p.style.display = (p.style.display === 'none') ? 'block' : 'none';
+  }
+  function setupPresets() {
+    document.querySelectorAll('#theme-panel .preset-row button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const name = btn.dataset.preset;
+        if (PRESETS[name]) {
+          applyTheme(PRESETS[name]);
+          saveTheme();
+          setStatus('プリセット「' + btn.textContent + '」を適用', 'saved');
+        }
+      });
+    });
+  }
+  buildPickerGrid();
+  setupPresets();
+  applyTheme(loadTheme());
+  window.toggleTheme = toggleTheme;
+  window.resetTheme = resetTheme;
+
+  // ---------- persistence ----------
+  (function restore() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const data = JSON.parse(saved);
+        page.innerHTML = data.html;
+        setStatus('復元しました（' + formatTime(data.ts) + '）', 'saved');
+      } else {
+        setStatus('未保存の変更はありません', 'saved');
+      }
+    } catch (e) { console.error(e); }
+  })();
+
+  function formatTime(ts) {
+    const d = new Date(ts);
+    const pad = n => String(n).padStart(2,'0');
+    return `${d.getMonth()+1}/${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  }
+  function setStatus(msg, cls) {
+    statusEl.textContent = msg;
+    statusEl.className = cls || '';
+  }
+  function saveLocal() {
+    try {
+      const payload = { html: page.innerHTML, ts: Date.now() };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      dirty = false;
+      setStatus('自動保存しました（' + formatTime(payload.ts) + '）', 'saved');
+    } catch (e) { setStatus('自動保存失敗: ' + e.message, ''); }
+  }
+  function markDirty() {
+    dirty = true;
+    setStatus('編集中…（自動保存予約）', 'dirty');
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(saveLocal, 800);
+  }
+  page.addEventListener('input', markDirty);
+  window.addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue=''; } });
+
+  // ---------- keyboard shortcuts ----------
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); downloadHTML(); return; }
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'p') { saveLocal(); return; }
+    if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'n') {
+      e.preventDefault(); addSegmentAtEnd(); return;
+    }
+
+    const row = currentRow();
+    if (!row) return;
+
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      cycleRole(row, e.shiftKey ? -1 : 1);
+      markDirty();
+      return;
+    }
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      const newRow = insertRowAfter(row, row.dataset.role);
+      placeCaretStart(newRow);
+      markDirty();
+      return;
+    }
+    if (e.key === 'Backspace' && isRowEmpty(row)) {
+      const prev = row.previousElementSibling;
+      if (prev && prev.classList.contains('row')) {
+        e.preventDefault();
+        row.remove();
+        placeCaretEnd(prev);
+        markDirty();
+      }
+      return;
+    }
+  });
+
+  function currentRow() {
+    const sel = window.getSelection();
+    if (!sel.anchorNode) return null;
+    let n = sel.anchorNode;
+    while (n && n !== document.body) {
+      if (n.nodeType === 1 && n.classList && n.classList.contains('row')) return n;
+      n = n.parentNode;
+    }
+    return null;
+  }
+
+  function isRowEmpty(row) {
+    const txt = row.textContent.replace(/\s/g,'');
+    return txt === '' || txt === row.dataset.role;
+  }
+
+  function placeCaretStart(el) {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    range.collapse(true);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    el.focus();
+  }
+  function placeCaretEnd(el) {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    range.collapse(false);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    el.focus();
+  }
+
+  function cycleRole(row, dir) {
+    const cur = row.dataset.role || 'body';
+    let idx = ROLES.indexOf(cur);
+    if (idx < 0) idx = 0;
+    idx = (idx + dir + ROLES.length) % ROLES.length;
+    setRole(row, ROLES[idx]);
+  }
+  function setRole(row, role) {
+    row.dataset.role = role;
+    const tag = row.querySelector('.role-tag');
+    if (tag) tag.textContent = role;
+  }
+
+  // ---------- role menu (click to change) ----------
+  const ROLE_LABELS = {
+    heading: '見出し (heading)',
+    honma: '■ 本間ちゃん (honma)',
+    assist: '□ アシスタント (assist)',
+    body: '本文 (body)',
+    note: '注記 (note)',
+  };
+  let openMenu = null;
+  let openTag = null;
+
+  function closeRoleMenu() {
+    if (openMenu) { openMenu.remove(); openMenu = null; }
+    if (openTag) { openTag.classList.remove('open'); openTag = null; }
+  }
+
+  function openRoleMenu(tag) {
+    closeRoleMenu();
+    const row = tag.closest('.row');
+    if (!row) return;
+    const menu = document.createElement('div');
+    menu.className = 'role-menu';
+    const currentRole = row.dataset.role || 'body';
+    for (const role of ROLES) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      const sw = document.createElement('span');
+      sw.className = 'swatch';
+      const cssVar = role === 'body' ? '--c-body'
+                   : role === 'honma' ? '--c-honma'
+                   : role === 'assist' ? '--c-assist'
+                   : role === 'note' ? '--c-note'
+                   : '--c-heading';
+      sw.style.background = getComputedStyle(document.documentElement).getPropertyValue(cssVar) || '#222';
+      btn.appendChild(sw);
+      btn.appendChild(document.createTextNode(ROLE_LABELS[role] || role));
+      if (role === currentRole) btn.classList.add('active');
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        e.preventDefault();
+        setRole(row, role);
+        markDirty();
+        closeRoleMenu();
+      });
+      menu.appendChild(btn);
+    }
+    const rect = tag.getBoundingClientRect();
+    menu.style.top = (window.scrollY + rect.bottom + 4) + 'px';
+    menu.style.left = (window.scrollX + rect.left) + 'px';
+    document.body.appendChild(menu);
+    openMenu = menu;
+    openTag = tag;
+    tag.classList.add('open');
+  }
+
+  // Make role-tags non-editable, clickable
+  function enhanceRoleTags(root) {
+    (root || document).querySelectorAll('.role-tag').forEach(tag => {
+      if (tag.dataset.enhanced) return;
+      tag.dataset.enhanced = '1';
+      tag.setAttribute('contenteditable', 'false');
+    });
+  }
+  enhanceRoleTags();
+
+  // Delegate clicks: on a role-tag → open menu
+  document.addEventListener('mousedown', (e) => {
+    const tag = e.target.closest && e.target.closest('.role-tag');
+    if (tag) {
+      e.preventDefault();
+      e.stopPropagation();
+      if (openTag === tag) closeRoleMenu();
+      else openRoleMenu(tag);
+      return;
+    }
+    if (openMenu && !e.target.closest('.role-menu')) closeRoleMenu();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeRoleMenu();
+  });
+  window.addEventListener('scroll', closeRoleMenu, true);
+
+  // Re-enhance new rows whenever DOM changes
+  const mo = new MutationObserver(() => enhanceRoleTags());
+  mo.observe(document.getElementById('page'), { childList: true, subtree: true });
+
+  function insertRowAfter(row, role) {
+    const newRow = document.createElement('div');
+    newRow.className = 'row';
+    newRow.dataset.role = role || 'body';
+    newRow.contentEditable = 'true';
+    newRow.innerHTML = '<span class="role-tag">' + newRow.dataset.role + '</span>';
+    row.after(newRow);
+    return newRow;
+  }
+
+  function addRow(btn) {
+    const card = btn.parentElement;
+    const newRow = document.createElement('div');
+    newRow.className = 'row';
+    newRow.dataset.role = 'body';
+    newRow.contentEditable = 'true';
+    newRow.innerHTML = '<span class="role-tag">body</span>';
+    card.insertBefore(newRow, btn);
+    placeCaretStart(newRow);
+    markDirty();
+  }
+
+  // ---------- segment ops ----------
+  function makeSegment(time, dur, heading) {
+    const seg = document.createElement('div');
+    seg.className = 'segment';
+    seg.innerHTML = `
+      <div class="seg-controls">
+        <button onclick="addSegmentAbove(this)">+↑</button>
+        <button onclick="addSegmentBelow(this)">+↓</button>
+        <button onclick="moveSegment(this,-1)">↑</button>
+        <button onclick="moveSegment(this,1)">↓</button>
+        <button class="danger" onclick="deleteSegment(this)">×</button>
+      </div>
+      <div class="time-col">
+        <span class="badge" contenteditable="true">${time || '--:--'}</span>
+        <span class="dur" contenteditable="true">${dur || ''}</span>
+      </div>
+      <div class="dot"></div>
+      <div class="card">
+        <div class="row" data-role="heading" contenteditable="true">${heading || '新しいセクション'}<span class="role-tag">heading</span></div>
+        <div class="row" data-role="body" contenteditable="true">本文を入力<span class="role-tag">body</span></div>
+        <button class="add-row-btn" onclick="addRow(this)">+ 行を追加</button>
+      </div>`;
+    return seg;
+  }
+
+  function addSegmentAbove(btn) {
+    const seg = btn.closest('.segment');
+    seg.parentNode.insertBefore(makeSegment(), seg);
+    markDirty();
+  }
+  function addSegmentBelow(btn) {
+    const seg = btn.closest('.segment');
+    seg.parentNode.insertBefore(makeSegment(), seg.nextSibling);
+    markDirty();
+  }
+  function moveSegment(btn, dir) {
+    const seg = btn.closest('.segment');
+    if (dir < 0 && seg.previousElementSibling) seg.parentNode.insertBefore(seg, seg.previousElementSibling);
+    if (dir > 0 && seg.nextElementSibling) seg.parentNode.insertBefore(seg.nextElementSibling, seg);
+    markDirty();
+  }
+  function deleteSegment(btn) {
+    if (!confirm('このセグメントを削除しますか？')) return;
+    btn.closest('.segment').remove();
+    markDirty();
+  }
+  function addSegmentAtEnd() {
+    document.getElementById('timeline').appendChild(makeSegment());
+    markDirty();
+  }
+
+  // expose for inline onclick
+  window.addSegmentAbove = addSegmentAbove;
+  window.addSegmentBelow = addSegmentBelow;
+  window.moveSegment = moveSegment;
+  window.deleteSegment = deleteSegment;
+  window.addSegmentAtEnd = addSegmentAtEnd;
+  window.addRow = addRow;
+
+  // ---------- export ----------
+  function savePDF() { saveLocal(); window.print(); }
+
+  function downloadHTML() {
+    saveLocal();
+    // Clone and keep role-tag spans; the file is self-contained
+    const fullHtml = '<!DOCTYPE html>\n<html lang="ja"><head><meta charset="UTF-8"><title>' +
+      document.title + '</title><style>' + getStyles() + '</style></head><body>' +
+      document.getElementById('toolbar').outerHTML +
+      (document.getElementById('help-panel').outerHTML) +
+      '<div id="page">' + page.innerHTML + '</div>' +
+      '<script>' + getScriptText() + '<\/script>' +
+      '</body></html>';
+    const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const ts = new Date();
+    const pad = n => String(n).padStart(2,'0');
+    a.href = url;
+    a.download = `アイシン高丘東北_決起集会台本_${ts.getFullYear()}${pad(ts.getMonth()+1)}${pad(ts.getDate())}_${pad(ts.getHours())}${pad(ts.getMinutes())}.html`;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    setStatus('HTMLをダウンロードしました', 'saved');
+  }
+  function getStyles() {
+    let css = '';
+    for (const sheet of document.styleSheets) {
+      try { for (const rule of sheet.cssRules) css += rule.cssText + '\n'; } catch(e){}
+    }
+    return css;
+  }
+  function getScriptText() {
+    const scripts = document.querySelectorAll('script');
+    return scripts[scripts.length-1].textContent;
+  }
+  function clearLocal() {
+    if (!confirm('ローカル保存を消去しますか？現在のページを再読込すると初期状態に戻ります。')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    setStatus('ローカル保存を消去しました', '');
+  }
+  function toggleHelp() {
+    const h = document.getElementById('help-panel');
+    h.style.display = (h.style.display === 'none') ? 'block' : 'none';
+  }
+  window.savePDF = savePDF;
+  window.downloadHTML = downloadHTML;
+  window.clearLocal = clearLocal;
+  window.toggleHelp = toggleHelp;
+
+  if (!localStorage.getItem(STORAGE_KEY)) saveLocal();
+</script>
+
+</body>
+</html>
